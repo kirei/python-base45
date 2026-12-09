@@ -29,7 +29,7 @@ def b45decode(s: Union[bytes, str]) -> bytes:
         if isinstance(s, str):
             buf = [BASE45_DICT[c] for c in s.rstrip("\n")]
         elif isinstance(s, bytes):
-            buf = [BASE45_DICT[c] for c in s.decode()]
+            buf = [BASE45_DICT[c] for c in s.decode().rstrip("\n")]
         else:
             raise TypeError("Type must be 'str' or 'bytes'")
 
